@@ -38,6 +38,43 @@ using (var context = new CatracaEntities())
                 throw new Exception(ex.Message);
             }         
 
-*** Join ***
+*** Join com Lista ***
+public IList<CatracaRelogio> CatracasRelogiosData = null;
+        public IList<CatracaRelogio> ListaCatracasRelogios()
+        {
+            CatracasRelogiosData = new List<CatracaRelogio>();
+
+            try
+            {
+                using (var context = new CatracaEntities())
+                {
+                    var catracaRelogio = from cr in context.ControleCatracaRelogio
+                                         join modelo in context.ModeloCatracaRelogio
+                                         on cr.modelo equals modelo.idModeloCatracaRelogio
+                                         select new
+                                         {
+                                             idCatracaRelogio = cr.idCatracaRelogio,
+                                             numero = cr.numero,                                             
+                                             modelo = modelo.modelo
+                                         };
+
+                    foreach (var result in catracaRelogio)
+                    {
+                        CatracasRelogiosData.Add(new CatracaRelogio()
+                        {
+                            idCatracaRelogio = result.idCatracaRelogio,
+                            numero = result.numero,                            
+                            modelo = result.numero + " - " + result.modelo
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {                
+                throw new Exception(ex.Message);
+            }            
+
+            return CatracasRelogiosData;
+        }
 
 
