@@ -39,7 +39,8 @@ using (var context = new CatracaEntities())
             }         
 
 *** Join com Lista ***
-public IList<CatracaRelogio> CatracasRelogiosData = null;
+
+        public IList<CatracaRelogio> CatracasRelogiosData = null;
         public IList<CatracaRelogio> ListaCatracasRelogios()
         {
             CatracasRelogiosData = new List<CatracaRelogio>();
