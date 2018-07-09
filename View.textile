@@ -1,0 +1,20 @@
+CREATE VIEW [dbo].[CGD.VW_EmprestimoMateriais] AS
+SELECT
+	U.unidade,
+	V.dataInicioVigencia,
+	V.dataFimVigencia,
+	E.diaEmprestimoMateriais,
+	P.nomePeriodo,
+	E.livro,
+	E.revista,
+	E.cd,
+	E.dvd,
+	E.mEspecial,
+	E.outros
+FROM CGD.TB_EmprestimoMateriais E
+INNER JOIN CPS.TB_Unidade U
+	ON U.idUnidade = E.idUnidade
+INNER JOIN CGD.TB_Vigencia V
+	ON V.idVigencia = E.idVigencia
+INNER JOIN CPS.TB_Periodo P
+ON P.idPeriodo = E.idPeriodo
