@@ -19,6 +19,25 @@ using (var context = new CatracaEntities())
                                       select ac.OCORRENCIA).FirstOrDefault();
                 }
 
+*** INSERT ***
+            LY_ACESSO acesso = new LY_ACESSO();
+            acesso.COD_BARRAS_CARTEIRINHA = numeroCrachaPassouNaCatraca;
+            acesso.DTOCORRENCIA = DateTime.Now;
+            acesso.OCORRENCIA = ocorrencia.ToString();
+
+            try
+            {
+                using (var dbCtx = new CatracaEntities())
+                {
+                    dbCtx.Entry(acesso).State = System.Data.Entity.EntityState.Added;
+                    dbCtx.SaveChanges();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }         
+
 *** Join ***
 
 
