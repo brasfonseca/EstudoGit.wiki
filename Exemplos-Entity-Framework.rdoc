@@ -1,4 +1,4 @@
-# _**Query Simples**_
+((*Query Simples*))
 
 using (var context = new CatracaEntities())
                 {
