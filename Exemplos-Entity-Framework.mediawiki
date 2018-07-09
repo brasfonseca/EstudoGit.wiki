@@ -1,0 +1,24 @@
+# _**Query Simples**_
+
+using (var context = new CatracaEntities())
+                {
+                    var sitCracha = context.LY_CARTEIRINHA.Where(c => c.COD_BARRAS_CARTEIRINHA == 
+                                    numeroCrachaPassouNaCatraca);
+
+                    foreach (var result in sitCracha)
+                    {
+                        situacaoCracha = result.SIT_CARTEIRINHA;
+                    }
+                }
+
+# _**OrderBy**_
+
+using (var context = new CatracaEntities())
+                {
+                    ultimoRegistro = (from ac in context.LY_ACESSO.Where(a => a.COD_BARRAS_CARTEIRINHA == numeroCrachaPassouNaCatraca)
+                                      orderby ac.DTOCORRENCIA descending
+                                      select ac.OCORRENCIA).FirstOrDefault();
+                }
+
+# _**Join**_
+
