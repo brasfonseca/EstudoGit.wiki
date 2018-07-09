@@ -1,0 +1,72 @@
+*** Form 1 ***
+
+private void dataGridViewCatracas_DoubleClick(object sender, EventArgs e)
+        {
+            using (AlterarForm alterarForm = new AlterarForm(IP, XP, this))
+            {
+                alterarForm.ShowDialog();
+            }
+        }
+
+*** Form 2 ***
+
+public partial class AlterarForm : Form
+    {
+        Unip.Catracas.WindowsForm.Dominio.CatracaValidacao catraca = new Dominio.CatracaValidacao();        
+        static int cliqueBotaoSalvarAlterar = 0;
+
+        ICatraca IP;
+        ICatraca XP;
+        private GerenciarForm gerForm;
+
+        public AlterarForm(ICatraca paramIP, ICatraca paramXP, GerenciarForm gerenciarForm)
+            : this()
+        {
+            IP = paramIP;
+            XP = paramXP;
+            
+            gerForm = gerenciarForm;
+            gerForm.Enabled = false;
+
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+
+            txtNumero.Text = gerForm.dataGridViewCatracas.CurrentRow.Cells["Número"].Value.ToString();                        
+
+            ModeloForm modelo = new ModeloForm();
+            comboModelo.DataSource = modelo.ListModelo(AcoesForm.alterar);
+            comboModelo.DisplayMember = "Modelo";
+            comboModelo.ValueMember = "ID";
+            comboModelo.SelectedIndex = 
+            comboModelo.FindString(gerForm.dataGridViewCatracas.CurrentRow.Cells["Modelo"].Value.ToString());
+            comboModelo.Refresh();
+
+            TipoCrachaForm tipoCracha = new TipoCrachaForm();
+            comboTipoCracha.DataSource = tipoCracha.ListTipoCracha(AcoesForm.alterar);
+            comboTipoCracha.DisplayMember = "TipoCrachaFrm";
+            comboTipoCracha.ValueMember = "ID";
+            comboTipoCracha.SelectedIndex = comboTipoCracha.FindString(gerForm.dataGridViewCatracas.CurrentRow.Cells["Tipo 
+            de Crachá"].Value.ToString());
+            comboTipoCracha.Refresh();
+
+            SentidoForm sentido = new SentidoForm();
+            comboSentido.DataSource = sentido.ListSentido();
+            comboSentido.DisplayMember = "Sentido";
+            comboSentido.ValueMember = "ID";
+            comboSentido.SelectedIndex = -1;
+
+            StatusForm status = new StatusForm();
+            comboStatus.DataSource = status.ListStatus(AcoesForm.alterar);
+            comboStatus.DisplayMember = "StatusFrm";
+            comboStatus.ValueMember = "ID";
+            comboStatus.SelectedIndex = 
+            comboStatus.FindString(gerForm.dataGridViewCatracas.CurrentRow.Cells["Status"].Value.ToString());
+            comboStatus.Refresh();
+        }
+
+        public AlterarForm()
+        {
+            InitializeComponent();
+        }
+}
