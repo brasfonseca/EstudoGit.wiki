@@ -126,4 +126,56 @@
             return CatracasRelogiosData;
         }
 
+*** Join Between Data Desc ***
 
+        public IList<LogAcessoCatracaRelogioSemCarteirinhaCracha> LogAcessosCatracasRelogiosSemCarteirinhaCrachaData = 
+        null;
+        public IList<LogAcessoCatracaRelogioSemCarteirinhaCracha> LogAcessosCatracasRelogiosSemCarteirinhaCracha()
+        {
+            LogAcessosCatracasRelogiosSemCarteirinhaCrachaData = new List<LogAcessoCatracaRelogioSemCarteirinhaCracha>();
+            DateTime dataInicio = DateTime.Now.Date;
+            DateTime dataFinal = DateTime.Now.AddDays(1).Date;
+
+            try
+            {
+                using (var context = new CatracaEntities())
+                {
+                    var logAcessos = (from log in context.LogLiberacaoCatracaRelogio
+                                      join ccr in context.ControleCatracaRelogio  
+                                      on log.numeroCatracaRelogio equals ccr.numero 
+                                      join model in context.ModeloCatracaRelogio
+                                      on ccr.modelo equals model.idModeloCatracaRelogio
+                                      join motivo in context.MotivoLiberacaoCatracaRelogio
+                                      on log.motivo equals motivo.idMotivoLiberacaoCatracaRelogio
+                                      select new
+                                      {
+                                          dataOcorrencia = log.dataOcorrencia,
+                                          numero = log.numeroCatracaRelogio,
+                                          modelo = model.modelo,
+                                          cpf = log.cpf,
+                                          motivo = motivo.motivo
+                                          
+                                      }).Where(l => l.dataOcorrencia >= dataInicio && l.dataOcorrencia <= 
+                                      dataFinal).OrderByDescending(l => l.dataOcorrencia);
+
+                    foreach (var result in logAcessos)
+                    {
+                        LogAcessosCatracasRelogiosSemCarteirinhaCrachaData.Add(new 
+                        LogAcessoCatracaRelogioSemCarteirinhaCracha()
+                        {
+                            dataOcorrencia = result.dataOcorrencia.ToString(),
+                            numeroCatracaRelogio = result.numero.ToString(),
+                            modelo = result.modelo,
+                            cpf = result.cpf,
+                            motivo = result.motivo                            
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+
+            return LogAcessosCatracasRelogiosSemCarteirinhaCrachaData;
+        }
