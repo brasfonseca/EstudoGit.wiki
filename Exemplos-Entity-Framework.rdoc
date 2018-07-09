@@ -1,5 +1,6 @@
 *** Query Simples ***
-using (var context = new CatracaEntities())
+
+                using (var context = new CatracaEntities())
                 {
                     var sitCracha = context.LY_CARTEIRINHA.Where(c => c.COD_BARRAS_CARTEIRINHA == 
                                     numeroCrachaPassouNaCatraca);
@@ -12,7 +13,7 @@ using (var context = new CatracaEntities())
 
 *** OrderBy ***
 
-using (var context = new CatracaEntities())
+                using (var context = new CatracaEntities())
                 {
                     ultimoRegistro = (from ac in context.LY_ACESSO.Where(a => a.COD_BARRAS_CARTEIRINHA == numeroCrachaPassouNaCatraca)
                                       orderby ac.DTOCORRENCIA descending
@@ -37,6 +38,53 @@ using (var context = new CatracaEntities())
             {
                 throw new Exception(ex.Message);
             }         
+
+*** DELETE ***
+
+                using (var context = new CatracaEntities())
+                {
+                    controleCatracaRelogio = context.ControleCatracaRelogio.Find(idCatracaRelogio);
+                }
+
+                using (var dbCtx = new CatracaEntities())
+                {
+                    dbCtx.Entry(controleCatracaRelogio).State = System.Data.Entity.EntityState.Deleted;
+                    dbCtx.SaveChanges();
+                }
+
+*** UPDATE 1 CAMPO ***
+
+            try
+            {
+                CatracaEntities db = new CatracaEntities();
+                ControleCatracaRelogio controleCatracaRelogio = db.ControleCatracaRelogio.Single(c => c.numero == 
+                numeroCatracaRelogio);
+                controleCatracaRelogio.conectado = true;
+                db.SaveChanges();
+            }
+            catch (Exception ex)
+            {                
+                throw new Exception(ex.Message);
+            }
+
+*** UPDATE VÁRIOS CAMPOS ***  
+
+            try
+            {
+                CatracaEntities db = new CatracaEntities();
+                ControleCatracaRelogio controleCatracaRelogio = db.ControleCatracaRelogio.Single(c => c.numero == 
+                numeroCatracaRelogio);
+                controleCatracaRelogio.conectado = false;
+                controleCatracaRelogio.atualizouDataHora = false;
+                controleCatracaRelogio.liberouAcessoEmergencia = false;
+                controleCatracaRelogio.logConexao = string.Empty;
+                controleCatracaRelogio.logAtualizarDataHora = string.Empty;
+                db.SaveChanges();
+            }
+            catch (Exception ex)
+            {                
+                throw new Exception(ex.Message);
+            }
 
 *** Join com Lista ***
 
