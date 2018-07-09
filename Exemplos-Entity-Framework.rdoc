@@ -1,5 +1,4 @@
-((*Query Simples*))
-
+*** Query Simples ***
 using (var context = new CatracaEntities())
                 {
                     var sitCracha = context.LY_CARTEIRINHA.Where(c => c.COD_BARRAS_CARTEIRINHA == 
@@ -11,7 +10,7 @@ using (var context = new CatracaEntities())
                     }
                 }
 
-# _**OrderBy**_
+*** OrderBy ***
 
 using (var context = new CatracaEntities())
                 {
@@ -20,5 +19,6 @@ using (var context = new CatracaEntities())
                                       select ac.OCORRENCIA).FirstOrDefault();
                 }
 
-# _**Join**_
+*** Join ***
+
 
