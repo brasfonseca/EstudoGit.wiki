@@ -179,3 +179,39 @@
 
             return LogAcessosCatracasRelogiosSemCarteirinhaCrachaData;
         }
+
+*** Lista Simples ***
+
+        public IList<ModeloCatracaRelogio> ModelosCatracasRelogiosData = null;
+        public IList<ModeloCatracaRelogio> BuscaModelosCatracasRelogios()
+        {
+            ModelosCatracasRelogiosData = new List<ModeloCatracaRelogio>();
+
+            try
+            {
+                using (var context = new CatracaEntities())
+                {
+                    var modeloCatracaRelogio = from modelo in context.ModeloCatracaRelogio
+                                               select new
+                                               {
+                                                   idModeloCatracaRelogio = modelo.idModeloCatracaRelogio,
+                                                   modelo = modelo.modelo
+                                               };
+
+                    foreach (var result in modeloCatracaRelogio)
+                    {
+                        ModelosCatracasRelogiosData.Add(new ModeloCatracaRelogio()
+                        {
+                            idModeloCatracaRelogio = result.idModeloCatracaRelogio,
+                            modelo = result.modelo
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {                
+                throw new Exception(ex.Message);
+            }            
+
+            return ModelosCatracasRelogiosData;
+        }
