@@ -1,0 +1,44 @@
+*** Get com parâmetro ***
+
+public class LoginController : ApiController
+    {     
+        public string Get(string param1, string param2)
+        {
+            //param1: cpf
+            //param2: senha
+            try
+            {   
+                if (DataRepository.GetSenhaUsuario(param1) == "")
+                    throw new Exception("CPF não possui senha cadastrada");
+
+                if (Criptografia.Decrypt(DataRepository.GetSenhaUsuario(param1)) == param2)
+                {
+                    return "1";
+                }
+
+                return "0";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }        
+    }
+
+*** Get sem parâmetros ***
+public class UnidadesController : ApiController
+    {
+        // GET: api/Unidades
+        public IEnumerable<TB_Unidade> Get()
+        {
+            try
+            {
+                var unidade = DataRepository.GetUnidades();
+                return unidade;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+    }
